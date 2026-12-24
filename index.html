@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#071225">
+  <meta name="description" content="Uma surpresa especial para uma nova expedição.">
+  <title>Uma nova expedição</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="experience">
+    <section class="screen preparation" id="preparation" aria-labelledby="preparation-title">
+      <div class="mist mist-one"></div>
+      <div class="mist mist-two"></div>
+      <div class="stars" aria-hidden="true"></div>
+      <div class="content intro-content">
+        <p class="eyebrow">Uma mensagem especial</p>
+        <div class="ornament" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+        <h1 id="preparation-title">Prepara-te para<br><em>uma nova expedição</em></h1>
+        <p class="intro-copy">Há presentes que não cabem numa caixa.<br>Este começa com uma história…</p>
+        <button class="primary-button" id="start-button" type="button">
+          <span>Começar a experiência</span><span class="button-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="sound-note"><span class="sound-icon">♪</span> Ativa o som para viveres a experiência completa</p>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span></div>
+    </section>
+
+    <section class="screen reveal is-hidden" id="reveal" aria-labelledby="reveal-title" aria-hidden="true">
+      <div class="reveal-glow"></div>
+      <div class="content reveal-content">
+        <p class="eyebrow">A tua próxima aventura</p>
+        <div class="ornament" aria-hidden="true"><span></span><b>✦</b><span></span></div>
+        <h2 id="reveal-title">Surpresa!</h2>
+        <p class="reveal-copy">Vamos juntos ao <strong>concerto final<br>de Expedition 33</strong>.</p>
+        <figure class="gift-card">
+          <div class="image-frame"><img src="img.jpeg" alt="Convite para o concerto final de Expedition 33 em Paris" loading="eager"></div>
+          <figcaption>Uma expedição, uma sinfonia e uma memória para guardar.</figcaption>
+        </figure>
+        <p class="dedication">Com carinho,<br><span>do teu irmão</span></p>
+        <button class="secondary-button" id="sound-button" type="button" aria-pressed="true"><span>♪</span> Música ligada</button>
+      </div>
+    </section>
+
+    <div class="youtube-players" aria-hidden="true">
+      <div id="player-one"></div>
+      <div id="player-two"></div>
+    </div>
+    <noscript><p class="noscript">Para ver esta surpresa, ativa o JavaScript no teu navegador.</p></noscript>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
