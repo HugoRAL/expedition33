@@ -4,7 +4,8 @@ const secondVideoId = "MLd3E6_f5Rg";
 const secondStartTime = 145; // 2:25
 let playerOne;
 let playerTwo;
-let apiReady = false;
+let firstPlayerReady = false;
+let secondPlayerReady = false;
 let started = false;
 let musicOn = true;
 
@@ -25,26 +26,29 @@ window.onYouTubeIframeAPIReady = () => {
     playerVars: { autoplay: 0, controls: 0, playsinline: 1, rel: 0 },
     events: {
       onReady: () => {
-        apiReady = true;
-        if (started) startSecondSong();
+        firstPlayerReady = true;
+        if (started) startFirstSong();
       }
     }
   });
   playerTwo = new YT.Player("player-two", {
     videoId: secondVideoId,
     playerVars: { autoplay: 0, controls: 0, playsinline: 1, rel: 0 },
-    events: { onReady: () => { if (started) startSecondSong(); } }
+    events: { onReady: () => {
+      secondPlayerReady = true;
+      if (started) startSecondSong();
+    } }
   });
 };
 
 function startFirstSong() {
-  if (!apiReady || !playerOne?.playVideo) return;
+  if (!firstPlayerReady || !playerOne?.playVideo || !musicOn) return;
   playerOne.setVolume(70);
   playerOne.playVideo();
 }
 
 function startSecondSong() {
-  if (!musicOn || !playerTwo?.playVideo) return;
+  if (!secondPlayerReady || !musicOn || !playerTwo?.playVideo) return;
   if (playerOne?.pauseVideo) playerOne.pauseVideo();
   playerTwo.seekTo(secondStartTime, true);
   playerTwo.setVolume(75);
@@ -62,8 +66,7 @@ startButton.addEventListener("click", () => {
     [{ opacity: 0, transform: "translateY(22px)" }, { opacity: 1, transform: "translateY(0)" }],
     { duration: 950, easing: "cubic-bezier(.2,.75,.2,1)" }
   );
-
-  // The reveal starts from 2:25 in the second video.
+  // O vídeo 2 começa em 2:25 assim que o leitor estiver pronto.
   startSecondSong();
 });
 

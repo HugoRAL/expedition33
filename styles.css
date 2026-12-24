@@ -57,12 +57,13 @@ h1 em { color: var(--gold-light); font-style: normal; font-size: .72em; }
 .mist-one { background: #1883d5; top: -20%; left: -25%; transform: rotate(30deg); }
 .mist-two { background: #713ed1; bottom: -20%; right: -25%; }
 .reveal { background: radial-gradient(circle at 50% 30%, rgba(35, 103, 169, .35), transparent 38%), #071225; }
+.reveal::after { content: ""; position: absolute; width: 70vmax; height: 70vmax; border: 1px solid rgba(232,189,103,.16); border-radius: 50%; z-index: -1; animation: reveal-ring 18s linear infinite; }
 .reveal-content { padding-top: 55px; }
 .reveal h2 { font-size: clamp(2.8rem, 10vw, 5.8rem); color: var(--gold-light); }
 .reveal-copy { margin: 13px 0 22px; }
 .reveal-copy strong { color: white; font-weight: 500; }
 .gift-card { margin: 0 auto; width: min(100%, 390px); }
-.image-frame { padding: 7px; background: linear-gradient(135deg, var(--gold-light), #a46b27, var(--gold-light)); box-shadow: 0 15px 55px rgba(0,0,0,.45); }
+.image-frame { padding: 7px; background: linear-gradient(135deg, var(--gold-light), #a46b27, var(--gold-light)); box-shadow: 0 15px 55px rgba(0,0,0,.45); animation: card-reveal 1.2s .2s both cubic-bezier(.2,.8,.2,1); }
 .image-frame img { display: block; width: 100%; height: auto; }
 figcaption { color: #aebed3; font-size: .8rem; line-height: 1.5; margin-top: 12px; }
 .dedication { font-family: Cinzel, serif; line-height: 1.6; color: var(--muted); margin: 23px 0 16px; }
@@ -74,6 +75,8 @@ figcaption { color: #aebed3; font-size: .8rem; line-height: 1.5; margin-top: 12p
 .noscript { padding: 2rem; text-align: center; }
 @keyframes float-in { from { opacity: 0; transform: translateY(25px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes scroll { 0%, 100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(7px); opacity: 1; } }
+@keyframes card-reveal { from { opacity: 0; transform: scale(.72) rotate(-4deg); filter: blur(8px); } to { opacity: 1; transform: scale(1) rotate(0); filter: blur(0); } }
+@keyframes reveal-ring { from { transform: rotate(0) scale(.8); opacity: 0; } 35% { opacity: 1; } to { transform: rotate(360deg) scale(1.25); opacity: 0; } }
 @media (max-width: 480px) {
   .content { width: min(100% - 28px, 760px); padding-bottom: 70px; }
   .reveal-content { padding-top: 32px; }
