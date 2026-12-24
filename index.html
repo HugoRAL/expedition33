@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <main class="experience">
@@ -22,10 +22,17 @@
         <div class="ornament" aria-hidden="true"><span></span><b>✦</b><span></span></div>
         <h1 id="preparation-title">Prepara-te para<br><em>uma nova expedição</em></h1>
         <p class="intro-copy">Há presentes que não cabem numa caixa.<br>Este começa com uma história…</p>
+        <p class="sound-note"><span class="sound-icon">♪</span> Liga o som para acompanhares esta aventura.</p>
+        <button class="secondary-button" id="play-first" type="button">♪ Ouvir música</button>
+        <details class="music-options" id="first-options">
+          <summary>Problemas com a música?</summary>
+          <div class="music-player"><div id="first-player"></div></div>
+          <p class="player-help">Usa ▶ no leitor ou <a href="https://youtu.be/zmvsw2ILX5k" target="_blank" rel="noopener noreferrer">abre a música no YouTube</a>.</p>
+        </details>
         <button class="primary-button" id="start-button" type="button">
-          <span class="button-label">Começar a experiência</span><span class="button-arrow" aria-hidden="true">→</span>
+          <span class="button-label">Revelar presente</span><span class="button-arrow" aria-hidden="true">→</span>
         </button>
-        <p class="sound-note"><span class="sound-icon">♪</span> Ativa o som para viveres a experiência completa</p>
+        <p class="countdown" id="countdown" aria-live="polite"></p>
       </div>
       <div class="scroll-hint" aria-hidden="true"><span></span></div>
     </section>
@@ -42,9 +49,21 @@
           <figcaption>Uma expedição, uma sinfonia e uma memória para guardar.</figcaption>
         </figure>
         <p class="dedication">Com carinho,<br><span>do teu irmão</span></p>
-        <button class="secondary-button" id="sound-button" type="button" aria-pressed="true"><span>♪</span> Música ligada</button>
+        <p class="sound-note"><span class="sound-icon">♪</span> A banda sonora da nossa próxima aventura</p>
+        <button class="secondary-button" id="play-second" type="button">♪ Ouvir música</button>
+        <details class="music-options" id="second-options">
+          <summary>Problemas com a música?</summary>
+          <div class="music-player"><div id="second-player"></div></div>
+          <p class="player-help">Usa ▶ no leitor ou <a href="https://youtu.be/MLd3E6_f5Rg?t=145" target="_blank" rel="noopener noreferrer">abre a música no YouTube aos 2:25</a>.</p>
+        </details>
       </div>
     </section>
+
+    <div class="opening-curtain" aria-hidden="true">
+      <div class="opening-curtain-panel opening-curtain-left"></div>
+      <div class="opening-curtain-panel opening-curtain-right"></div>
+      <div class="opening-curtain-star">✦</div>
+    </div>
 
     <div class="curtain-transition" id="curtain-transition" aria-hidden="true">
       <div class="curtain curtain-left"></div>
@@ -52,12 +71,8 @@
       <div class="curtain-star">✦</div>
     </div>
 
-    <div class="youtube-players" aria-hidden="true">
-      <div id="player-one"></div>
-      <div id="player-two"></div>
-    </div>
     <noscript><p class="noscript">Para ver esta surpresa, ativa o JavaScript no teu navegador.</p></noscript>
   </main>
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

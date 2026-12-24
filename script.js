@@ -1,102 +1,95 @@
-/* The YouTube player API lets the visitor's tap start the music reliably on mobile. */
-const firstVideoId = "zmvsw2ILX5k";
-const secondVideoId = "MLd3E6_f5Rg";
-const secondStartTime = 145; // 2:25
-let playerOne;
-let playerTwo;
-let firstPlayerReady = false;
-let secondPlayerReady = false;
-let started = false;
-let musicOn = true;
-
 const preparation = document.querySelector("#preparation");
 const reveal = document.querySelector("#reveal");
-const startButton = document.querySelector("#start-button");
-const soundButton = document.querySelector("#sound-button");
-const buttonLabel = startButton.querySelector(".button-label");
-const curtainTransition = document.querySelector("#curtain-transition");
-const waitTime = 3600;
+const revealButton = document.querySelector("#start-button");
+const countdown = document.querySelector("#countdown");
+const curtains = document.querySelector("#curtain-transition");
+const firstOptions = document.querySelector("#first-options");
+const secondOptions = document.querySelector("#second-options");
+const firstButton = document.querySelector("#play-first");
+const secondButton = document.querySelector("#play-second");
 
-function loadYouTubeApi() {
-  const tag = document.createElement("script");
-  tag.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(tag);
+let firstPlayer;
+let secondPlayer;
+let firstReady = false;
+let secondReady = false;
+let revealed = false;
+let waiting = false;
+
+function playFirst() {
+  if (firstReady && !revealed) firstPlayer.playVideo();
+  else firstOptions.open = true;
 }
 
+function playSecond() {
+  if (secondReady && revealed) secondPlayer.playVideo();
+  else secondOptions.open = true;
+}
+
+firstButton.addEventListener("click", playFirst);
+secondButton.addEventListener("click", playSecond);
+
 window.onYouTubeIframeAPIReady = () => {
-  playerOne = new YT.Player("player-one", {
-    videoId: firstVideoId,
-    playerVars: { autoplay: 0, controls: 0, playsinline: 1, rel: 0, enablejsapi: 1, origin: window.location.origin },
+  firstPlayer = new YT.Player("first-player", {
+    videoId: "zmvsw2ILX5k",
+    playerVars: { autoplay: 1, playsinline: 1, rel: 0 },
+    events: {
+      onReady: () => { firstReady = true; if (!revealed) firstPlayer.playVideo(); },
+      onError: () => { firstOptions.open = true; },
+    },
+  });
+  secondPlayer = new YT.Player("second-player", {
+    videoId: "MLd3E6_f5Rg",
+    playerVars: { start: 145, playsinline: 1, rel: 0 },
     events: {
       onReady: () => {
-        firstPlayerReady = true;
-        if (started) startFirstSong();
-      }
-    }
-  });
-  playerTwo = new YT.Player("player-two", {
-    videoId: secondVideoId,
-    playerVars: { autoplay: 0, controls: 0, playsinline: 1, rel: 0, enablejsapi: 1, origin: window.location.origin },
-    events: { onReady: () => {
-      secondPlayerReady = true;
-      if (started) startSecondSong();
-    } }
+        secondReady = true;
+        // Cue the requested position while the first page is still visible.
+        secondPlayer.cueVideoById({ videoId: "MLd3E6_f5Rg", startSeconds: 145 });
+        if (revealed) secondPlayer.playVideo();
+      },
+      onError: () => { secondOptions.open = true; },
+    },
   });
 };
 
-function startFirstSong() {
-  if (!firstPlayerReady || !playerOne?.playVideo || !musicOn) return;
-  playerOne.setVolume(70);
-  playerOne.playVideo();
-}
+const api = document.createElement("script");
+api.src = "https://www.youtube.com/iframe_api";
+api.onerror = () => {
+  firstOptions.open = true;
+  secondOptions.open = true;
+};
+document.head.appendChild(api);
 
-function startSecondSong() {
-  if (!secondPlayerReady || !musicOn || !playerTwo?.playVideo) return;
-  if (playerOne?.pauseVideo) playerOne.pauseVideo();
-  playerTwo.seekTo(secondStartTime, true);
-  playerTwo.setVolume(75);
-  playerTwo.playVideo();
-}
+// The reveal never waits for the network, YouTube, or music playback.
+revealButton.addEventListener("click", () => {
+  if (waiting) return;
+  waiting = true;
+  revealButton.disabled = true;
+  let seconds = 10;
+  countdown.textContent = `A preparar a surpresa… ${seconds}`;
 
-startButton.addEventListener("click", () => {
-  if (started) return;
-  started = true;
-  startFirstSong();
-  startButton.disabled = true;
-  startButton.classList.add("is-waiting");
-  let remaining = Math.ceil(waitTime / 1000);
-  buttonLabel.textContent = `A preparar a expedição… ${remaining}`;
-  const countdown = window.setInterval(() => {
-    remaining -= 1;
-    if (remaining > 0) buttonLabel.textContent = `A preparar a expedição… ${remaining}`;
+  const timer = window.setInterval(() => {
+    seconds -= 1;
+    if (seconds > 0) {
+      countdown.textContent = `A preparar a surpresa… ${seconds}`;
+      return;
+    }
+
+    window.clearInterval(timer);
+    countdown.textContent = "A revelar…";
+    curtains.classList.add("is-closing");
+
+    window.setTimeout(() => {
+      revealed = true;
+      if (firstReady) firstPlayer.pauseVideo();
+      preparation.classList.add("is-hidden");
+      reveal.classList.remove("is-hidden");
+      reveal.setAttribute("aria-hidden", "false");
+      window.scrollTo(0, 0);
+      if (secondReady) secondPlayer.playVideo();
+
+      curtains.classList.add("is-opening");
+      window.setTimeout(() => curtains.classList.remove("is-closing", "is-opening"), 1400);
+    }, 1100);
   }, 1000);
-
-  window.setTimeout(() => {
-    window.clearInterval(countdown);
-    buttonLabel.textContent = "A revelar…";
-    curtainTransition.classList.add("is-opening");
-    preparation.classList.add("is-hidden");
-    reveal.classList.remove("is-hidden");
-    reveal.setAttribute("aria-hidden", "false");
-    reveal.querySelector(".reveal-content").animate(
-      [{ opacity: 0, transform: "translateY(22px)" }, { opacity: 1, transform: "translateY(0)" }],
-      { duration: 950, easing: "cubic-bezier(.2,.75,.2,1)" }
-    );
-    startSecondSong();
-    window.setTimeout(() => curtainTransition.remove(), 1500);
-  }, waitTime);
 });
-
-soundButton.addEventListener("click", () => {
-  musicOn = !musicOn;
-  if (musicOn) {
-    if (playerTwo?.playVideo) playerTwo.playVideo();
-    soundButton.innerHTML = "<span>♪</span> Música ligada";
-  } else {
-    if (playerTwo?.pauseVideo) playerTwo.pauseVideo();
-    soundButton.innerHTML = "<span>♪</span> Música desligada";
-  }
-  soundButton.setAttribute("aria-pressed", String(musicOn));
-});
-
-loadYouTubeApi();
